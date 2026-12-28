@@ -263,6 +263,25 @@ export default function DashboardPage() {
           id="overview"
           className="flex-1 max-w-6xl w-full mx-auto px-6 py-8 space-y-8"
         >
+            {/* Mobile Quick Navigation (Visible on Phones & Tablets) */}
+<div className="flex lg:hidden items-center gap-2 overflow-x-auto pb-3 mb-4 border-b border-white/10">
+  <Link
+    href="/dashboard"
+    className="shrink-0 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium text-white"
+  >
+    Overview
+  </Link>
+
+  {/* Show Quarantined HR on mobile for Tier 1 & Tier 2-A */}
+  {isExecutive && (
+    <Link
+      href="/dashboard/hr"
+      className="shrink-0 px-3 py-1.5 rounded-lg bg-[#a78bfa]/20 border border-[#a78bfa]/40 text-xs font-medium text-[#a78bfa]"
+    >
+      HR Quarantine (T1 / T2-A)
+    </Link>
+  )}
+</div>
           {/* Hero Row: Welcome + Digital Staff Badge */}
           <section className="grid lg:grid-cols-3 gap-6 items-stretch">
             <div className="lg:col-span-2 rounded-xl border border-white/10 bg-gradient-to-br from-white/[0.05] to-transparent p-7 flex flex-col justify-between relative overflow-hidden">
